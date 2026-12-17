@@ -176,13 +176,13 @@ fun ProSessionCard(
                 if (dataPoints.isNotEmpty()) {
                     Text(stringResource(R.string.fps_chart_fps_temp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = subContentColor)
                     Box(Modifier.height(150.dp).fillMaxWidth()) {
-                        ZkmLineChart(dataPoints.map { it.fps }, 144f, Color(0xFF4CAF50), fillColor = Color(0xFF4CAF50).copy(alpha=0.1f))
-                        ZkmLineChart(dataPoints.map { it.temp }, 100f, Color(0xFFFF5722), strokeWidth = 2f)
+                        EkmLineChart(dataPoints.map { it.fps }, 144f, Color(0xFF4CAF50), fillColor = Color(0xFF4CAF50).copy(alpha=0.1f))
+                        EkmLineChart(dataPoints.map { it.temp }, 100f, Color(0xFFFF5722), strokeWidth = 2f)
                     }
                     Spacer(Modifier.height(16.dp))
                     Text(stringResource(R.string.fps_chart_cpu), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = subContentColor)
                     Box(Modifier.height(100.dp).fillMaxWidth()) {
-                        ZkmLineChart(dataPoints.map { it.cpuLoad.toFloat() }, 100f, Color(0xFF2196F3), fillColor = Color(0xFF2196F3).copy(alpha=0.1f))
+                        EkmLineChart(dataPoints.map { it.cpuLoad.toFloat() }, 100f, Color(0xFF2196F3), fillColor = Color(0xFF2196F3).copy(alpha=0.1f))
                     }
                 }
 
@@ -246,7 +246,7 @@ fun StatBox(label: String, value: String, color: Color) {
 }
 
 @Composable
-fun ZkmLineChart(points: List<Float>, maxVal: Float, lineColor: Color, strokeWidth: Float = 3f, fillColor: Color? = null) {
+fun EkmLineChart(points: List<Float>, maxVal: Float, lineColor: Color, strokeWidth: Float = 3f, fillColor: Color? = null) {
     if (points.isEmpty()) return
     Canvas(modifier = Modifier.fillMaxSize()) {
         val width = size.width; val height = size.height; val stepX = width / (points.size - 1).coerceAtLeast(1)
