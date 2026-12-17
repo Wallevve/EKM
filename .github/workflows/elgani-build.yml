@@ -1,4 +1,5 @@
 name: Elgani Android Build
+# Re-run release signing after repository secrets configuration
 
 on:
   push:
