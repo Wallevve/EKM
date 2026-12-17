@@ -492,8 +492,6 @@ fun DashboardTabGlass(
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = dividerColor)
                     GlassDisplayDetailRow(stringResource(R.string.display_exact_dpi), info!!.xdpiYdpi, textColor, subTextColor)
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = dividerColor)
-                    GlassDisplayDetailRow(stringResource(R.string.display_technology), info!!.technology, textColor, subTextColor)
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = dividerColor)
                     GlassDisplayDetailRow(stringResource(R.string.display_diagonal_size), info!!.diagonalSize, textColor, subTextColor)
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = dividerColor)
                     GlassDisplayDetailRow(stringResource(R.string.display_physical_size), info!!.physicalSize, textColor, subTextColor)
