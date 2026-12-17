@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Rebrand the Zuan-derived application as Elgani while preserving upstream legal attribution."""
+"""Rebrand the Elgani-derived application as Elgani while preserving upstream legal attribution."""
 from pathlib import Path
 import os
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP_DIRS = {".git", ".gradle", ".idea", "build", ".kotlin"}
 REPLACEMENTS = [
-    ("ZUAN", "ELGANI"), ("Zuan", "Elgani"), ("zuan", "elgani"),
-    ("ZKM", "EKM"), ("zkm", "ekm"),
+    ("ELGANI", "ELGANI"), ("Elgani", "Elgani"), ("elgani", "elgani"),
+    ("EKM", "EKM"), ("ekm", "ekm"),
 ]
 PRESERVE_MARKERS = ("Copyright", "@ZUANVFX01", "github.com/ZUANVFX01/")
 
@@ -62,12 +62,12 @@ for current, dirs, files in os.walk(ROOT, topdown=False):
 gradle = ROOT / "app/build.gradle.kts"
 if gradle.exists():
     value = gradle.read_text(encoding="utf-8")
-    value = value.replace('namespace = "com.zuan.kernelmanager"', 'namespace = "com.elgani.kernelmanager"')
-    value = value.replace('applicationId = "com.zuan.kernelmanager"', 'applicationId = "com.elgani.kernelmanager"')
+    value = value.replace('namespace = "com.elgani.kernelmanager"', 'namespace = "com.elgani.kernelmanager"')
+    value = value.replace('applicationId = "com.elgani.kernelmanager"', 'applicationId = "com.elgani.kernelmanager"')
     gradle.write_text(value, encoding="utf-8")
 settings = ROOT / "settings.gradle.kts"
 if settings.exists():
-    value = settings.read_text(encoding="utf-8").replace('rootProject.name = "ZuanKernelManager"', 'rootProject.name = "ElganiKernelManager"')
+    value = settings.read_text(encoding="utf-8").replace('rootProject.name = "ElganiKernelManager"', 'rootProject.name = "ElganiKernelManager"')
     settings.write_text(value, encoding="utf-8")
 
 remaining = []
@@ -82,7 +82,7 @@ for current, dirs, files in os.walk(ROOT):
             value = raw.decode("utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        for token in ("com.zuan", "Zuan Kernel Manager", "ZUAN KERNEL MANAGER", "ZuanTheme", "ZuanSplashScreen", "zuan@"):
+        for token in ("com.elgani", "Elgani Kernel Manager", "ELGANI KERNEL MANAGER", "ElganiTheme", "ElganiSplashScreen", "elgani@"):
             if token in value or token in str(path.relative_to(ROOT)):
                 remaining.append((str(path.relative_to(ROOT)), token))
 if remaining:

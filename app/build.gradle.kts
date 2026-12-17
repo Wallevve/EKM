@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.zuan.kernelmanager"
+    namespace = "com.elgani.kernelmanager"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zuan.kernelmanager"
+        applicationId = "com.elgani.kernelmanager"
         minSdk = 29
         targetSdk = 36
         versionCode = 12000

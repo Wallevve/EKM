@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Басты бет</string>
     <string name="nav_soc">SoC</string>
@@ -206,7 +206,7 @@
     <string name="home_update_new">Жаңалықтар:</string>
     <string name="home_update_avail">Жаңартқыш Қолжетімді:</string>
 
-    <string name="about_maintainer_title">ZKM Projects Жетекшісі</string>
+    <string name="about_maintainer_title">EKM Projects Жетекшісі</string>
     <string name="about_opensource_thanks">Ашық кодты жобаларға алғыс</string>
     <string name="about_section_categories">Санаттар</string>
     <string name="about_section_links">Сілтемелер</string>
@@ -262,7 +262,7 @@
     <string name="desc_ksuweb">Веб Менеджері</string>
 
     <string name="overall_title">Жалпы</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Басқару Тақтасы</string>
     <string name="overall_processor">Процессор</string>
     <string name="overall_graphics">Графика</string>
@@ -323,9 +323,9 @@
     <string name="device_kernel_info">Ядро Ақпараты</string>
     <string name="status_loading">Жүктелуде…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [БЛОКТАЛҒАН]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [БЛОКТАЛҒАН]</string>
     <string name="terminal_preferences_title">ПАРАМЕТРЛЕР</string>
     <string name="terminal_overlay_active">Терминал Қабаты Белсенді</string>
     <string name="terminal_custom_bg_desc">Түзету Фоны</string>
@@ -703,7 +703,7 @@
     <string name="logs_tag">Тег</string>
     <string name="btn_done">Дайын</string>
 
-    <string name="fps_notification_title">ZKM Монитор жұмыс істеуде</string>
+    <string name="fps_notification_title">EKM Монитор жұмыс істеуде</string>
     <string name="fps_notification_text">Қосымшаны ашу үшін басыңыз</string>
     <string name="fps_monitor_title">Монитор</string>
     <string name="fps_cpu">ЦП</string>
@@ -806,8 +806,8 @@
     <string name="about_changelog">Өзгерістер Тізімі</string>
     <string name="about_opensource">Ашық Код</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Құрылғы өнімділігіне толық бақылау. Оверклокинг, батарея басқару және жүйелік оңтайландыру бір қосымшада.</string>
     <string name="intro_p2_title">Тәуекел Ескертуі</string>
     <string name="intro_p2_desc">Бұл қосымша ROOT қол жетімділігін талап етеді. Қате баптау Bootloop-қа әкелуі мүмкін. Өз мойныңызда істеңіз (DWYOR).</string>

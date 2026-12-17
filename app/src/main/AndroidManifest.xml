@@ -39,7 +39,7 @@
         android:supportsRtl="true" 
         android:windowSoftInputMode="adjustResize"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/ZuanTheme"
+        android:theme="@style/ElganiTheme"
         android:usesCleartextTraffic="true">
 
         <!-- FileProvider untuk Install APK (Update System) -->
@@ -65,7 +65,7 @@
         <activity 
             android:name=".ui.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.ZuanTheme.SplashScreen"
+            android:theme="@style/Theme.ElganiTheme.SplashScreen"
             android:windowSoftInputMode="adjustResize"> 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

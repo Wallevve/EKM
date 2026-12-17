@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Start</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">Wat is nieuw:</string>
     <string name="home_update_avail">Update Beschikbaar:</string>
 
-    <string name="about_maintainer_title">ZKM Projecten Maintainer</string>
+    <string name="about_maintainer_title">EKM Projecten Maintainer</string>
     <string name="about_opensource_thanks">Dank aan open source projecten</string>
     <string name="about_section_categories">Categorieën</string>
     <string name="about_section_links">Links</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Web manager</string>
 
     <string name="overall_title">Algemeen</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Dashboard</string>
     <string name="overall_processor">Processor</string>
     <string name="overall_graphics">Grafisch</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Kernel Informatie</string>
     <string name="status_loading">Laden...</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [VERGRENDELD]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [VERGRENDELD]</string>
     <string name="terminal_preferences_title">VOORKEUREN</string>
     <string name="terminal_overlay_active">Terminal Overlay Actief</string>
     <string name="terminal_custom_bg_desc">Aangepaste Achtergrond</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Tag</string>
     <string name="btn_done">Klaar</string>
 
-    <string name="fps_notification_title">ZKM Monitor Draait</string>
+    <string name="fps_notification_title">EKM Monitor Draait</string>
     <string name="fps_notification_text">Tik om app te openen</string>
     <string name="fps_monitor_title">Monitor</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Changelog</string>
     <string name="about_opensource">Open Source</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Volledige controle over je apparaat prestaties. Overklokken, batterij beheer en systeem optimalisatie in één app.</string>
     <string name="intro_p2_title">Risico Waarschuwing</string>
     <string name="intro_p2_desc">Deze app vereist ROOT toegang. Foutieve configuratie kan een Bootloop veroorzaken. DWYOR (Do With Your Own Risk).</string>

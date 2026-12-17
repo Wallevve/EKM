@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZuanKernelManager"
+rootProject.name = "ElganiKernelManager"
 
 include(":app")
 include(":terminal-emulator")

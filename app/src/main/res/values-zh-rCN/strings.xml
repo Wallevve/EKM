@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan 内核管理器</string>
+    <string name="app_name">Elgani 内核管理器</string>
 
     <string name="nav_home">首页</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">新功能:</string>
     <string name="home_update_avail">有可用更新:</string>
 
-    <string name="about_maintainer_title">ZKM 项目维护者</string>
+    <string name="about_maintainer_title">EKM 项目维护者</string>
     <string name="about_opensource_thanks">感谢开源项目</string>
     <string name="about_section_categories">分类</string>
     <string name="about_section_links">链接</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Web 管理器</string>
 
     <string name="overall_title">总体</string>
-    <string name="overall_subtitle">Zuan 内核管理器</string>
+    <string name="overall_subtitle">Elgani 内核管理器</string>
     <string name="overall_dashboard">仪表板</string>
     <string name="overall_processor">处理器</string>
     <string name="overall_graphics">图形</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">内核信息</string>
     <string name="status_loading">加载中…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [已锁定]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [已锁定]</string>
     <string name="terminal_preferences_title">偏好设置</string>
     <string name="terminal_overlay_active">终端悬浮窗已激活</string>
     <string name="terminal_custom_bg_desc">自定义背景</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">标签</string>
     <string name="btn_done">完成</string>
 
-    <string name="fps_notification_title">ZKM 监控运行中</string>
+    <string name="fps_notification_title">EKM 监控运行中</string>
     <string name="fps_notification_text">点击打开应用</string>
     <string name="fps_monitor_title">监控器</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">更新日志</string>
     <string name="about_opensource">开源</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan 内核管理器</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani 内核管理器</string>
     <string name="intro_p1_desc">完全控制您的设备性能。超频、电池管理和系统优化尽在一款应用中。</string>
     <string name="intro_p2_title">风险提示</string>
     <string name="intro_p2_desc">此应用需要 ROOT 权限。配置错误可能导致开机循环。后果自负 (DWYOR)。</string>

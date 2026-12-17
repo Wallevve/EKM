@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Ana Sayfa</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">Yenilikler:</string>
     <string name="home_update_avail">Güncelleme Mevcut:</string>
 
-    <string name="about_maintainer_title">ZKM Projeleri Sorumlusu</string>
+    <string name="about_maintainer_title">EKM Projeleri Sorumlusu</string>
     <string name="about_opensource_thanks">Açık kaynak projelerine teşekkürler</string>
     <string name="about_section_categories">Kategoriler</string>
     <string name="about_section_links">Bağlantılar</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Web yöneticisi</string>
 
     <string name="overall_title">Genel</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Pano</string>
     <string name="overall_processor">İşlemci</string>
     <string name="overall_graphics">Grafikler</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Kernel Bilgisi</string>
     <string name="status_loading">Yükleniyor…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [KİLİTLİ]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [KİLİTLİ]</string>
     <string name="terminal_preferences_title">TERCİHLER</string>
     <string name="terminal_overlay_active">Terminal Katmanı Aktif</string>
     <string name="terminal_custom_bg_desc">Özel Arka Plan</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Etiket</string>
     <string name="btn_done">Tamamlandı</string>
 
-    <string name="fps_notification_title">ZKM Monitörü Çalışıyor</string>
+    <string name="fps_notification_title">EKM Monitörü Çalışıyor</string>
     <string name="fps_notification_text">Uygulamayı açmak için dokun</string>
     <string name="fps_monitor_title">Monitör</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Değişiklik Günlüğü</string>
     <string name="about_opensource">Açık Kaynak</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Cihaz performansı üzerinde tam kontrol. Overclock, pil yönetimi ve sistem optimizasyonu tek bir uygulamada.</string>
     <string name="intro_p2_title">Risk Uyarısı</string>
     <string name="intro_p2_desc">Bu uygulama ROOT erişimi gerektirir. Yanlış yapılandırma Bootloop\'a neden olabilir. RİSK SİZE AİTTİR (DWYOR).</string>
