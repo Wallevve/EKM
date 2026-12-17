@@ -92,7 +92,7 @@ def sanitize_android_string_resources() -> int:
             body = re.sub(r"(?<!\\)'", r"\\'", body)
             # Preserve literal backslash-u text without making AAPT2 parse it
             # as an incomplete Unicode escape (which must contain 4 hex digits).
-            body = invalid_unicode.sub(r"\\\\u", body)
+            body = invalid_unicode.sub(r"\\u", body)
             return opening + body + closing
 
         updated = text_node.sub(fix_text_node, original)
@@ -155,7 +155,7 @@ def apply_rebrand() -> int:
         settings.write_text(value, encoding="utf-8")
 
     resource_files = sanitize_android_string_resources()
-    print(f\"Sanitized Android string resource files: {resource_files}\")
+    print(f"Sanitized Android string resource files: {resource_files}")
     return changed_count
 
 def audit() -> None:
