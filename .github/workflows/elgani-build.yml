@@ -44,7 +44,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Verify Gradle wrapper
-        run: ./gradlew --version
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --version
 
       - name: Apply complete Elgani rebrand
         run: python3 .github/scripts/rebrand_elgani.py
