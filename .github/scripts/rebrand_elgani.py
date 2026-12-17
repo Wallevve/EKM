@@ -37,7 +37,7 @@ def is_preserved_legal_line(line: str) -> bool:
 def rewrite_text(path: Path) -> bool:
     try:
         raw = path.read_bytes()
-        if b"\\x00" in raw:
+        if b"\x00" in raw:
             return False
         content = raw.decode("utf-8")
     except (OSError, UnicodeDecodeError):
@@ -130,7 +130,7 @@ def audit() -> None:
                     break
             try:
                 raw = path.read_bytes()
-                if b"\\x00" in raw:
+                if b"\x00" in raw:
                     continue
                 content = raw.decode("utf-8")
             except (OSError, UnicodeDecodeError):
