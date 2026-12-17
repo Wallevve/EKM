@@ -2,7 +2,9 @@
 """Apply an idempotent Elgani product rebrand to the inherited source tree."""
 from pathlib import Path
 import os
+import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP_DIRS = {".git", ".gradle", ".idea", "build", ".kotlin"}
@@ -64,6 +66,46 @@ def rename_component(value: str) -> str:
         value = value.replace(source, target)
     return value
 
+def sanitize_android_string_resources() -> int:
+    """Escape Android string syntax safely across every localized values XML."""
+    changed_files = 0
+    value_dirs = {"values"}  # Locale variants are matched by startswith below.
+    text_node = re.compile(
+        r"(<(?:string|item)(?=[\\s>])[^>]*>)(.*?)(</(?:string|item)\\s*>)",
+        re.DOTALL,
+    )
+    invalid_unicode = re.compile(r"(?<!\\\\)\\\\u(?![0-9a-fA-F]{4})")
+
+    for path in ROOT.rglob("*.xml"):
+        relative_parts = path.relative_to(ROOT).parts
+        if "res" not in relative_parts:
+            continue
+        if not any(part == "values" or part.startswith("values-") for part in relative_parts):
+            continue
+        try:
+            original = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+
+        def fix_text_node(match):
+            opening, body, closing = match.groups()
+            # AAPT2 requires apostrophes in Android string values to be escaped.
+            body = re.sub(r"(?<!\\\\)'", r"\\\\'", body)
+            # A literal backslash-u must be doubled; otherwise AAPT2 treats it
+            # as a Unicode escape and rejects it unless four hex digits follow.
+            body = invalid_unicode.sub(r"\\\\\\\\u", body)
+            return opening + body + closing
+
+        updated = text_node.sub(fix_text_node, original)
+        if updated != original:
+            path.write_text(updated, encoding="utf-8", newline="")
+            changed_files += 1
+
+        # Validate XML syntax after rewriting so malformed resources fail early.
+        ET.parse(path)
+
+    return changed_files
+
 def apply_rebrand() -> int:
     changed_count = 0
     # Bottom-up traversal allows package and source directories to be renamed
@@ -113,6 +155,8 @@ def apply_rebrand() -> int:
                               'rootProject.name = "ElganiKernelManager"')
         settings.write_text(value, encoding="utf-8")
 
+    resource_files = sanitize_android_string_resources()
+    print(f\"Sanitized Android string resource files: {resource_files}\")
     return changed_count
 
 def audit() -> None:
@@ -141,6 +185,27 @@ def audit() -> None:
                 if any(token in line for token in LEGACY):
                     failures.append(f"{relative}:{number}: legacy brand token remains")
                     break
+
+    # Verify Android string resources have no unescaped apostrophes or malformed \\u escapes.
+    text_node = re.compile(r"(<(?:string|item)(?=[\\s>])[^>]*>)(.*?)(</(?:string|item)\\s*>)", re.DOTALL)
+    for path in ROOT.rglob("*.xml"):
+        parts = path.relative_to(ROOT).parts
+        if "res" not in parts or not any(p == "values" or p.startswith("values-") for p in parts):
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+            ET.parse(path)
+        except Exception as error:
+            failures.append(f"{path.relative_to(ROOT)}: invalid XML: {error}")
+            continue
+        for match in text_node.finditer(content):
+            body = match.group(2)
+            if re.search(r"(?<!\\\\)'", body):
+                failures.append(f"{path.relative_to(ROOT)}: unescaped apostrophe in Android string")
+                break
+            if re.search(r"(?<!\\\\)\\\\u(?![0-9a-fA-F]{4})", body):
+                failures.append(f"{path.relative_to(ROOT)}: malformed Unicode escape in Android string")
+                break
 
     if failures:
         print("Elgani rebrand audit FAILED:")
