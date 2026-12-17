@@ -23,13 +23,31 @@ android {
     }
 
     
+    signingConfigs {
+        create("release") {
+            val keystorePath = System.getenv("ELGANI_KEYSTORE_PATH")
+            val storePass = System.getenv("ELGANI_STORE_PASSWORD")
+            val keyAliasValue = System.getenv("ELGANI_KEY_ALIAS")
+            val keyPass = System.getenv("ELGANI_KEY_PASSWORD")
+            if (!keystorePath.isNullOrBlank() && !storePass.isNullOrBlank() &&
+                !keyAliasValue.isNullOrBlank() && !keyPass.isNullOrBlank()
+            ) {
+                storeFile = file(keystorePath)
+                storePassword = storePass
+                keyAlias = keyAliasValue
+                keyPassword = keyPass
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // debug build
             buildConfigField("boolean", "ENABLE_BETA_FEATURES", "true")
         }
         release {
-            // release build  
+            // Signed release build; signing values are supplied by CI secrets.
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
