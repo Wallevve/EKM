@@ -308,32 +308,13 @@ fun ProcessManagerScreen(
                 }
 
                 item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(modifier = Modifier.weight(1.4f)) {
-                            ResourceUsageChart(
-                                processList = viewModel.processList,
-                                sortType = viewModel.sortType,
-                                cardBg = actualCardContainerColor,
-                                isGlassActive = isGlassActive,
-                                glassModifier = baseGlassModifier
-                            )
-                        }
-                        
-                        Box(modifier = Modifier.weight(1f)) {
-                            ProcessDistributionChart(
-                                userCount = viewModel.userProcessCount,
-                                systemCount = viewModel.systemProcessCount,
-                                cardBg = actualCardContainerColor,
-                                isGlassActive = isGlassActive,
-                                glassModifier = baseGlassModifier
-                            )
-                        }
-                    }
+                    ProcessDistributionChart(
+                        userCount = viewModel.userProcessCount,
+                        systemCount = viewModel.systemProcessCount,
+                        cardBg = actualCardContainerColor,
+                        isGlassActive = isGlassActive,
+                        glassModifier = baseGlassModifier
+                    )
                 }
 
                 item {
