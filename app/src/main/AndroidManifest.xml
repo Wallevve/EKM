@@ -115,11 +115,7 @@
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse" />
-<service
-    android:name=".ui.ksuweb.core.FileSystemService"
-    android:process=":ksu_web_service"
-    android:exported="false"
-    tools:ignore="Instantiatable" />
+
 
             
         <service
