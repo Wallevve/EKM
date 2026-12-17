@@ -61,6 +61,7 @@ jobs:
           test -d app/src/main/kotlin/com/elgani/kernelmanager
 
       - name: Commit rebranded source
+        if: github.ref_type == 'branch'
         run: |
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
