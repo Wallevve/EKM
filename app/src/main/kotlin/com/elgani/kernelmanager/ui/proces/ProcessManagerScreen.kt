@@ -308,6 +308,16 @@ fun ProcessManagerScreen(
                 }
 
                 item {
+                    ResourceUsageChart(
+                        processList = viewModel.processList,
+                        sortType = viewModel.sortType,
+                        cardBg = actualCardContainerColor,
+                        isGlassActive = isGlassActive,
+                        glassModifier = baseGlassModifier
+                    )
+                }
+
+                item {
                     ProcessDistributionChart(
                         userCount = viewModel.userProcessCount,
                         systemCount = viewModel.systemProcessCount,
