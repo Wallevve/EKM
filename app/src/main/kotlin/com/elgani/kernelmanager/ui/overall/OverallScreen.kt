@@ -358,7 +358,6 @@ fun OverallScreen(
                         containerColor = baseWidgetColor, 
                         textColor = customOnSurface, 
                         subTextColor = customOnSurfaceVariant,
-                        onOpenProcessManager = { navController.navigate(NavigationRoute.ProcessManager.route) },
                         onCoreClick = { index -> viewModel.loadCoreDetail(index) } 
                     )
         
@@ -576,7 +575,6 @@ fun CPUMonitorWidget(
     containerColor: Color, 
     textColor: Color, 
     subTextColor: Color,
-    onOpenProcessManager: () -> Unit,
     onCoreClick: (Int) -> Unit 
 ) {
     OSWidgetContainer(modifier, containerColor) {
@@ -609,38 +607,6 @@ fun CPUMonitorWidget(
                 }
             }
         } else { Text(stringResource(R.string.cpu_loading), style = MaterialTheme.typography.bodySmall, color = subTextColor) }
-        Spacer(Modifier.height(16.dp)); HorizontalDivider(color = subTextColor.copy(alpha = 0.2f)); Spacer(Modifier.height(16.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onOpenProcessManager() }.padding(vertical = 4.dp), 
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.cpu_top_processes), style = MaterialTheme.typography.labelMedium, color = subTextColor)
-            Icon(imageVector = Icons.Default.ChevronRight, contentDescription = stringResource(R.string.cpu_view_all), tint = subTextColor.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
-        }
-        Spacer(Modifier.height(8.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            state.processList.take(5).forEach { process -> 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onOpenProcessManager() }.padding(vertical = 6.dp, horizontal = 4.dp)
-                ) {
-                    if (process.icon != null) {
-                        Image(bitmap = process.icon, contentDescription = null, modifier = Modifier.size(32.dp))
-                    } else {
-                        Box(Modifier.size(32.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
-                             Text(process.name.take(1).uppercase(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(process.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = textColor, fontWeight = FontWeight.Medium)
-                        Text(process.packageName, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = subTextColor, fontSize = 10.sp)
-                    }
-                    Text("${process.cpuUsage}%", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = textColor)
-                }
-            }
-        }
     }
 }
 
