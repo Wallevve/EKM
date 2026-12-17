@@ -1,4 +1,5 @@
 name: Elgani Android Build
+
 on:
   push:
     branches:
@@ -8,31 +9,53 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: elgani-android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   rebrand-and-build:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
-      - name: Install Android SDK packages
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install required Android SDK packages
         run: |
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          yes | sdkmanager --licenses
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Gradle wrapper
+        run: ./gradlew --version
+
       - name: Apply complete Elgani rebrand
         run: python3 .github/scripts/rebrand_elgani.py
+
+      - name: Verify Elgani identity and package paths
+        run: |
+          python3 .github/scripts/rebrand_elgani.py --check
+          grep -q 'namespace = "com.elgani.kernelmanager"' app/build.gradle.kts
+          grep -q 'applicationId = "com.elgani.kernelmanager"' app/build.gradle.kts
+          test -d app/src/main/kotlin/com/elgani/kernelmanager
+
       - name: Commit rebranded source
         run: |
           if ! git diff --quiet; then
@@ -42,10 +65,10 @@ jobs:
             git commit -m "Apply Elgani source rebrand [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+
       - name: Build debug APK
-        run: |
-          chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
