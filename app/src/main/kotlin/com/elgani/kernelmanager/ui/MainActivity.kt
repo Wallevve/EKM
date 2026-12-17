@@ -199,6 +199,7 @@ class MainActivity : AppCompatActivity() {
         splashScreen.setKeepOnScreenCondition { false }
         
         enableEdgeToEdge()
+        requestPreferredRefreshRate()
         Thread(checkRoot).start()
         askNotificationPermission()
 
@@ -287,6 +288,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
     
+    /**
+     * Request a 120 Hz window refresh rate where the display supports it.
+     * Android may still choose a lower rate due to display policy, battery saver or thermal limits.
+     */
+    private fun requestPreferredRefreshRate() {
+        window.attributes = window.attributes.apply {
+            preferredRefreshRate = 120f
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        requestPreferredRefreshRate()
+    }
+
     // ====== MATIKAN IPC ROOT DAEMON SAAT APP DITUTUP ======
     override fun onDestroy() {
         super.onDestroy()
