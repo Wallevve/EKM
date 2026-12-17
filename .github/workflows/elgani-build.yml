@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "rebrand/elgani-full-branding"
+      - "main"
     tags:
       - "v*"
   workflow_dispatch:
@@ -110,3 +111,20 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APKs to GitHub Releases for every build
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}-{1}', github.run_number, github.run_attempt) }}
+          name: Elgani Kernel Manager Build #${{ github.run_number }}
+          body: |
+            Automated Elgani Kernel Manager build.
+
+            Commit: ${{ github.sha }}
+            Branch/tag: ${{ github.ref_name }}
+          prerelease: ${{ github.ref_type != 'tag' }}
+          make_latest: false
+          fail_on_unmatched_files: false
+          files: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
