@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Beranda</string>
     <string name="nav_soc">SoC</string>
@@ -244,7 +244,7 @@
     <string name="desc_ksuweb">Manajer web</string>
 
     <string name="overall_title">Ikhtisar</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Dasbor</string>
     <string name="overall_processor">Prosesor</string>
     <string name="overall_graphics">Grafis</string>
@@ -347,9 +347,9 @@
     <string name="display_height_px">Tinggi (px)</string>
     <string name="display_density_dpi_label">Kepadatan (DPI)</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [TERKUNCI]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [TERKUNCI]</string>
     <string name="terminal_preferences_title">PREFERENSI</string>
     <string name="terminal_overlay_active">Overlay Terminal Aktif</string>
     <string name="terminal_custom_bg_desc">Latar Belakang Kustom</string>
@@ -716,7 +716,7 @@
     <string name="kill">Hentikan</string>
     <string name="force_stop">Paksa Berhenti (SIGSTOP)</string>
 
-    <string name="fps_notification_title">ZKM Monitor Berjalan</string>
+    <string name="fps_notification_title">EKM Monitor Berjalan</string>
     <string name="fps_notification_text">Ketuk untuk membuka aplikasi</string>
     <string name="fps_monitor_title">Monitor</string>
     <string name="fps_cpu">CPU</string>
@@ -784,7 +784,7 @@
     <string name="about_section_collaborator">Tentang Collaborator</string>
     <string name="about_changelog">log perubahan</string>
     <string name="about_opensource">Sumber terbuka</string>
-    <string name="about_maintainer_title">Maintainer Proyek ZKM</string>
+    <string name="about_maintainer_title">Maintainer Proyek EKM</string>
     <string name="about_opensource_thanks">Terima kasih untuk proyek open source</string>
     <string name="about_section_categories">Kategori</string>
     <string name="about_section_links">Tautan</string>
@@ -794,8 +794,8 @@
     <string name="about_link_website">Website</string>
     <string name="about_version_format">v%1$s (%2$d)</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Kontrol penuh atas performa perangkat Anda. Overclock, manajemen baterai, dan optimasi sistem dalam satu aplikasi.</string>
     <string name="intro_p2_title">Peringatan Risiko</string>
     <string name="intro_p2_desc">Aplikasi ini membutuhkan akses ROOT. Kesalahan konfigurasi dapat menyebabkan Bootloop. DWYOR (Do With Your Own Risk).</string>

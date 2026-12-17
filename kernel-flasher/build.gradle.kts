@@ -1,6 +1,6 @@
 plugins {
     // --- UBAH DARI alias(...) JADI id("...") ---
-    // Jangan pake version/alias, biar dia pake yg punya Zuan
+    // Jangan pake version/alias, biar dia pake yg punya Elgani
     id("com.android.library") 
     id("org.jetbrains.kotlin.android")
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Acasă</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">Ce este nou:</string>
     <string name="home_update_avail">Actualizare Disponibilă:</string>
 
-    <string name="about_maintainer_title">Dezvoltator Proiecte ZKM</string>
+    <string name="about_maintainer_title">Dezvoltator Proiecte EKM</string>
     <string name="about_opensource_thanks">Mulțumiri proiectelor open source</string>
     <string name="about_section_categories">Categorii</string>
     <string name="about_section_links">Link-uri</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Manager Web</string>
 
     <string name="overall_title">General</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Panou de control</string>
     <string name="overall_processor">Procesor</string>
     <string name="overall_graphics">Grafică</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Informații Kernel</string>
     <string name="status_loading">Se încarcă...</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [BLOCAT]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [BLOCAT]</string>
     <string name="terminal_preferences_title">PREFERINȚE</string>
     <string name="terminal_overlay_active">Terminal Suprapus Activ</string>
     <string name="terminal_custom_bg_desc">Fundal Personalizat</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Etichetă</string>
     <string name="btn_done">Gata</string>
 
-    <string name="fps_notification_title">Monitor ZKM Rulează</string>
+    <string name="fps_notification_title">Monitor EKM Rulează</string>
     <string name="fps_notification_text">Atinge pentru a deschide aplicația</string>
     <string name="fps_monitor_title">Monitor</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Istoric Modificări</string>
     <string name="about_opensource">Open Source</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Control complet asupra performanței dispozitivului. Overclock, management baterie și optimizare sistem într-o singură aplicație.</string>
     <string name="intro_p2_title">Avertisment Risc</string>
     <string name="intro_p2_desc">Această aplicație necesită acces ROOT. Configurarea greșită poate cauza Bootloop. DWYOR (Pe propriul risc).</string>

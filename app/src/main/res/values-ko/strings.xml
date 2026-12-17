@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">홈</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">새로운 기능:</string>
     <string name="home_update_avail">업데이트 가능:</string>
 
-    <string name="about_maintainer_title">ZKM 프로젝트 관리자</string>
+    <string name="about_maintainer_title">EKM 프로젝트 관리자</string>
     <string name="about_opensource_thanks">오픈 소스 프로젝트에 감사</string>
     <string name="about_section_categories">카테고리</string>
     <string name="about_section_links">링크</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">웹 관리자</string>
 
     <string name="overall_title">전체</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">대시보드</string>
     <string name="overall_processor">프로세서</string>
     <string name="overall_graphics">그래픽</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">커널 정보</string>
     <string name="status_loading">로딩 중…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [잠김]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [잠김]</string>
     <string name="terminal_preferences_title">환경 설정</string>
     <string name="terminal_overlay_active">터미널 오버레이 활성</string>
     <string name="terminal_custom_bg_desc">사용자 지정 배경</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">태그</string>
     <string name="btn_done">완료</string>
 
-    <string name="fps_notification_title">ZKM 모니터 실행 중</string>
+    <string name="fps_notification_title">EKM 모니터 실행 중</string>
     <string name="fps_notification_text">탭하여 앱 열기</string>
     <string name="fps_monitor_title">모니터</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">변경 로그</string>
     <string name="about_opensource">오픈 소스</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">기기 성능을 완벽하게 제어하세요. 오버클럭, 배터리 관리, 시스템 최적화를 하나의 앱에서.</string>
     <string name="intro_p2_title">위험 경고</string>
     <string name="intro_p2_desc">이 앱은 루트 접근이 필요합니다. 잘못된 설정으로 부트루프가 발생할 수 있습니다. 자신의 책임하에 사용하세요 (DWYOR).</string>

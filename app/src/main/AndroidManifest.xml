@@ -39,7 +39,7 @@
         android:supportsRtl="true" 
         android:windowSoftInputMode="adjustResize"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/ZuanTheme"
+        android:theme="@style/ElganiTheme"
         android:usesCleartextTraffic="true">
 
         <!-- FileProvider untuk Install APK (Update System) -->
@@ -65,7 +65,7 @@
         <activity 
             android:name=".ui.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.ZuanTheme.SplashScreen"
+            android:theme="@style/Theme.ElganiTheme.SplashScreen"
             android:windowSoftInputMode="adjustResize"> 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -115,11 +115,7 @@
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse" />
-<service
-    android:name=".ui.ksuweb.core.FileSystemService"
-    android:process=":ksu_web_service"
-    android:exported="false"
-    tools:ignore="Instantiatable" />
+
 
             
         <service

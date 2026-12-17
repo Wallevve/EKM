@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Головна</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">Що нового:</string>
     <string name="home_update_avail">Доступне оновлення:</string>
 
-    <string name="about_maintainer_title">Супроводжувач ZKM Projects</string>
+    <string name="about_maintainer_title">Супроводжувач EKM Projects</string>
     <string name="about_opensource_thanks">Подяка проектам з відкритим кодом</string>
     <string name="about_section_categories">Категорії</string>
     <string name="about_section_links">Посилання</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Веб менеджер</string>
 
     <string name="overall_title">Загальний</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Панель управління</string>
     <string name="overall_processor">Процесор</string>
     <string name="overall_graphics">Графіка</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Інформація про ядро</string>
     <string name="status_loading">Завантаження…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [ЗАБЛОКОВАНО]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [ЗАБЛОКОВАНО]</string>
     <string name="terminal_preferences_title">НАЛАШТУВАННЯ</string>
     <string name="terminal_overlay_active">Термінал оверлей активний</string>
     <string name="terminal_custom_bg_desc">Користувацький фон</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Тег</string>
     <string name="btn_done">Готово</string>
 
-    <string name="fps_notification_title">ZKM Монітор запущено</string>
+    <string name="fps_notification_title">EKM Монітор запущено</string>
     <string name="fps_notification_text">Натисніть для відкриття додатку</string>
     <string name="fps_monitor_title">Монітор</string>
     <string name="fps_cpu">ЦПУ</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Історія змін</string>
     <string name="about_opensource">Відкритий код</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Повний контроль над продуктивністю вашого пристрою. Розгін, управління батареєю та оптимізація системи в одному додатку.</string>
     <string name="intro_p2_title">Попередження про ризик</string>
     <string name="intro_p2_desc">Цей додаток потребує ROOT доступу. Неправильна конфігурація може викликати Bootloop. Дійте на свій страх і ризик (DWYOR).</string>

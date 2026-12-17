@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Trang chủ</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">Có gì mới:</string>
     <string name="home_update_avail">Có bản cập nhật:</string>
 
-    <string name="about_maintainer_title">Người bảo trì Dự án ZKM</string>
+    <string name="about_maintainer_title">Người bảo trì Dự án EKM</string>
     <string name="about_opensource_thanks">Cảm ơn các dự án mã nguồn mở</string>
     <string name="about_section_categories">Danh mục</string>
     <string name="about_section_links">Liên kết</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Trình quản lý web</string>
 
     <string name="overall_title">Tổng quan</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Bảng điều khiển</string>
     <string name="overall_processor">Bộ xử lý</string>
     <string name="overall_graphics">Đồ họa</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Thông tin Kernel</string>
     <string name="status_loading">Đang tải…</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [ĐÃ KHÓA]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [ĐÃ KHÓA]</string>
     <string name="terminal_preferences_title">TÙY CHỌN</string>
     <string name="terminal_overlay_active">Lớp phủ Terminal đang hoạt động</string>
     <string name="terminal_custom_bg_desc">Nền tùy chỉnh</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Tag</string>
     <string name="btn_done">Xong</string>
 
-    <string name="fps_notification_title">ZKM Monitor đang chạy</string>
+    <string name="fps_notification_title">EKM Monitor đang chạy</string>
     <string name="fps_notification_text">Chạm để mở ứng dụng</string>
     <string name="fps_monitor_title">Giám sát</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Nhật ký thay đổi</string>
     <string name="about_opensource">Mã nguồn mở</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Kiểm soát toàn bộ hiệu suất thiết bị. Ép xung, quản lý pin và tối ưu hóa hệ thống trong một ứng dụng.</string>
     <string name="intro_p2_title">Cảnh báo rủi ro</string>
     <string name="intro_p2_desc">Ứng dụng này yêu cầu quyền ROOT. Cấu hình sai có thể gây Bootloop. Tự chịu rủi ro (DWYOR).</string>

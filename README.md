@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="./logo/logo.jpg" width="160" height="160" alt="ZKM Corporate Logo" style="border-radius: 24px; box-shadow: 0 8px 32px rgba(0,80,198,0.15);"/>
+  <img src="./logo/logo.jpg" width="160" height="160" alt="EKM Corporate Logo" style="border-radius: 24px; box-shadow: 0 8px 32px rgba(0,80,198,0.15);"/>
   
-  <h1 style="font-weight: 800; letter-spacing: -0.5px;">ZUAN KERNEL MANAGER</h1>
+  <h1 style="font-weight: 800; letter-spacing: -0.5px;">ELGANI KERNEL MANAGER</h1>
   
   <p style="font-size: 1.2em; color: #666; font-weight: 500; margin-top: -10px;">
     Enterprise-Grade Android System Optimization Suite
@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Platform-Android%2010%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform"/>
     <img src="https://img.shields.io/badge/Root%20Access-Required-EF5350?style=for-the-badge&logo=magisk&logoColor=white" alt="Root Required"/>
     <img src="https://img.shields.io/badge/Version-1.0.0%20Stable-FF9800?style=for-the-badge&logo=semantic-release&logoColor=white" alt="Release"/>
-    <img src="https://img.shields.io/badge/Maintained-Zuan%20Technologies-0050C6?style=for-the-badge&logo=github&logoColor=white" alt="Maintainer"/>
+    <img src="https://img.shields.io/badge/Maintained-Elgani%20Technologies-0050C6?style=for-the-badge&logo=github&logoColor=white" alt="Maintainer"/>
   </p>
 </div>
 
@@ -22,12 +22,12 @@
 
 ## 🏢 Corporate Profile
 
-**Zuan Kernel Manager (ZKM)** is an enterprise-class Android kernel management solution developed by Zuan Technologies. Built upon the solid foundation of the Rve Kernel Manager architecture, ZKM has evolved into a comprehensive system optimization platform for rooted Android devices.
+**Elgani Kernel Manager (EKM)** is an enterprise-class Android kernel management solution developed by Elgani Technologies. Built upon the solid foundation of the Rve Kernel Manager architecture, EKM has evolved into a comprehensive system optimization platform for rooted Android devices.
 
 ### Our Philosophy
 > *"Empowering Performance Through Precision Engineering"*
 
-We believe that deep control over mobile systems shouldn't compromise security, stability, or user experience. ZKM combines precision engineering with modern design to deliver an accessible enterprise solution.
+We believe that deep control over mobile systems shouldn't compromise security, stability, or user experience. EKM combines precision engineering with modern design to deliver an accessible enterprise solution.
 
 ---
 
@@ -67,7 +67,7 @@ We believe that deep control over mobile systems shouldn't compromise security, 
 
 ## ✨ Key Features
 
-ZKM offers a comprehensive suite of tools categorized into intuitive modules:
+EKM offers a comprehensive suite of tools categorized into intuitive modules:
 
 ### 🎨 Appearance & User Interface
 * **Material 3 Expressive Design** - Modern interface with responsive layout and adaptive design
@@ -121,7 +121,7 @@ ZKM offers a comprehensive suite of tools categorized into intuitive modules:
    - Confirm device architecture compatibility
 
 2. **Package Installation**
-   - Download `ZKM-vX.X.X-stable.apk` from the [Official Releases](../../releases)
+   - Download `EKM-vX.X.X-stable.apk` from the [Official Releases](../../releases)
    - Enable "Install from Unknown Sources" in device settings
    - Execute the installation package
 
@@ -137,7 +137,7 @@ For mass deployment within an organization, MDM (Mobile Device Management) compa
 
 ## 🏆 Credits & Third-Party Integrations
 
-ZKM is built upon the foundation of world-class open-source technology. We acknowledge the significant contributions from the following developers and libraries:
+EKM is built upon the foundation of world-class open-source technology. We acknowledge the significant contributions from the following developers and libraries:
 
 ### Core Architecture Contributors
 
@@ -292,7 +292,7 @@ ZKM is built upon the foundation of world-class open-source technology. We ackno
 
 ---
 
-## 👨‍💻 ZKM Development Team
+## 👨‍💻 EKM Development Team
 
 ### Project Maintainers
 | Role | Name | GitHub | Responsibility |
@@ -310,7 +310,7 @@ ZKM is built upon the foundation of world-class open-source technology. We ackno
 ## 🔒 Security & Compliance
 
 ### Data Privacy Protocols
-- **Zero Data Collection**: ZKM does not send telemetry data or analytics to external servers
+- **Zero Data Collection**: EKM does not send telemetry data or analytics to external servers
 - **Local Processing**: All computations are performed on-device without cloud dependency
 - **Open Source Transparency**: Full source code audit available for security verification
 
@@ -339,13 +339,13 @@ This software contains code from the following open-source projects:
 - Android Liquid Glass (Apache-2.0)
 
 ### Disclaimer
-> **WARNING**: ZKM requires root access and modifies system-level parameters. Users are fully responsible for any changes made. Zuan Technologies is not responsible for any device damage, data loss, or voided warranties that may occur.
+> **WARNING**: EKM requires root access and modifies system-level parameters. Users are fully responsible for any changes made. Elgani Technologies is not responsible for any device damage, data loss, or voided warranties that may occur.
 
 ---
 
 <div align="center" style="margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 12px;">
 
-  <img src="./logo/logo.jpg" width="60" height="60" style="border-radius: 12px; margin-bottom: 15px;" alt="Zuan Technologies"/>
+  <img src="./logo/logo.jpg" width="60" height="60" style="border-radius: 12px; margin-bottom: 15px;" alt="Elgani Technologies"/>
 
   <p style="margin-top: 15px;">
     <a href="https://github.com/ZUANVFX01/ZKM">GitHub</a> • 

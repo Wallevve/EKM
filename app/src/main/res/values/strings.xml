@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Zuan Kernel Manager</string>
+    <string name="app_name">Elgani Kernel Manager</string>
 
     <string name="nav_home">Home</string>
     <string name="nav_soc">SoC</string>
@@ -205,7 +205,7 @@
     <string name="home_update_new">What\'s new:</string>
     <string name="home_update_avail">Update Available:</string>
 
-    <string name="about_maintainer_title">Maintainer ZKM Projects</string>
+    <string name="about_maintainer_title">Maintainer EKM Projects</string>
     <string name="about_opensource_thanks">Thanks to open source projects</string>
     <string name="about_section_categories">Categories</string>
     <string name="about_section_links">Links</string>
@@ -261,7 +261,7 @@
     <string name="desc_ksuweb">Web manager</string>
 
     <string name="overall_title">Overall</string>
-    <string name="overall_subtitle">Zuan Kernel Manager</string>
+    <string name="overall_subtitle">Elgani Kernel Manager</string>
     <string name="overall_dashboard">Dashboard</string>
     <string name="overall_processor">Processor</string>
     <string name="overall_graphics">Graphics</string>
@@ -322,9 +322,9 @@
     <string name="device_kernel_info">Kernel Information</string>
     <string name="status_loading">Loading...</string>
 
-    <string name="terminal_title">zuan@kernel</string>
-    <string name="terminal_overlay_title">zuan@overlay</string>
-    <string name="terminal_overlay_title_locked">zuan@overlay [LOCKED]</string>
+    <string name="terminal_title">elgani@kernel</string>
+    <string name="terminal_overlay_title">elgani@overlay</string>
+    <string name="terminal_overlay_title_locked">elgani@overlay [LOCKED]</string>
     <string name="terminal_preferences_title">PREFERENCES</string>
     <string name="terminal_overlay_active">Terminal Overlay Active</string>
     <string name="terminal_custom_bg_desc">Custom Background</string>
@@ -702,7 +702,7 @@
     <string name="logs_tag">Tag</string>
     <string name="btn_done">Done</string>
 
-    <string name="fps_notification_title">ZKM Monitor Running</string>
+    <string name="fps_notification_title">EKM Monitor Running</string>
     <string name="fps_notification_text">Tap to open app</string>
     <string name="fps_monitor_title">Monitor</string>
     <string name="fps_cpu">CPU</string>
@@ -805,8 +805,8 @@
     <string name="about_changelog">Changelog</string>
     <string name="about_opensource">Open Source</string>
 
-    <string name="intro_app_label">ZuanKernel</string>
-    <string name="intro_p1_title">Zuan Kernel Manager</string>
+    <string name="intro_app_label">ElganiKernel</string>
+    <string name="intro_p1_title">Elgani Kernel Manager</string>
     <string name="intro_p1_desc">Full control over your device performance. Overclock, battery management, and system optimization in one app.</string>
     <string name="intro_p2_title">Risk Warning</string>
     <string name="intro_p2_desc">This app requires ROOT access. Misconfiguration may cause Bootloop. DWYOR (Do With Your Own Risk).</string>

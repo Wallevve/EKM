@@ -1,0 +1,130 @@
+name: Elgani Android Build
+# Re-run release signing after repository secrets configuration
+
+on:
+  push:
+    branches:
+      - "rebrand/elgani-full-branding"
+      - "main"
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elgani-android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rebrand-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+          yes | sdkmanager --licenses
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Gradle wrapper
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --version
+
+      - name: Apply complete Elgani rebrand
+        run: python3 .github/scripts/rebrand_elgani.py
+
+      - name: Verify Elgani identity and package paths
+        run: |
+          python3 .github/scripts/rebrand_elgani.py --check
+          grep -q 'namespace = "com.elgani.kernelmanager"' app/build.gradle.kts
+          grep -q 'applicationId = "com.elgani.kernelmanager"' app/build.gradle.kts
+          test -d app/src/main/kotlin/com/elgani/kernelmanager
+
+      - name: Commit rebranded source
+        if: github.ref_type == 'branch'
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Apply Elgani source rebrand [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Build signed release APK and AAB when signing secrets are configured
+        env:
+          ELGANI_KEYSTORE_BASE64: ${{ secrets.ELGANI_KEYSTORE_BASE64 }}
+          ELGANI_STORE_PASSWORD: ${{ secrets.ELGANI_STORE_PASSWORD }}
+          ELGANI_KEY_ALIAS: ${{ secrets.ELGANI_KEY_ALIAS }}
+          ELGANI_KEY_PASSWORD: ${{ secrets.ELGANI_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ELGANI_KEYSTORE_BASE64" ] || [ -z "$ELGANI_STORE_PASSWORD" ] || [ -z "$ELGANI_KEY_ALIAS" ] || [ -z "$ELGANI_KEY_PASSWORD" ]; then
+            echo "::notice::Release signing secrets are not configured yet; skipping signed release build."
+            exit 0
+          fi
+          mkdir -p "${RUNNER_TEMP}/elgani-signing"
+          echo "$ELGANI_KEYSTORE_BASE64" | base64 --decode > "${RUNNER_TEMP}/elgani-signing/release.jks"
+          test -s "${RUNNER_TEMP}/elgani-signing/release.jks"
+          ELGANI_KEYSTORE_PATH="${RUNNER_TEMP}/elgani-signing/release.jks" \
+            ./gradlew --no-daemon --stacktrace :app:assembleRelease :app:bundleRelease
+
+      - name: Upload signed release APK and AAB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elgani-Kernel-Manager-release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elgani-Kernel-Manager-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APKs to GitHub Releases for every build
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}-{1}', github.run_number, github.run_attempt) }}
+          name: Elgani Kernel Manager Build #${{ github.run_number }}
+          body: |
+            Automated Elgani Kernel Manager build.
+
+            Commit: ${{ github.sha }}
+            Branch/tag: ${{ github.ref_name }}
+          prerelease: ${{ github.ref_type != 'tag' }}
+          make_latest: false
+          fail_on_unmatched_files: false
+          files: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
