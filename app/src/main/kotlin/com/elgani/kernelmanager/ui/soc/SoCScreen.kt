@@ -59,6 +59,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.elgani.kernelmanager.R
 import com.elgani.kernelmanager.ui.settings.SettingsViewModel
+import com.elgani.kernelmanager.ui.components.WeatherEffectOverlay
 import com.elgani.kernelmanager.ui.socmenu.*
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -135,6 +136,8 @@ fun SoCScreen(
     val isDynamic by settingsViewModel.isDynamicColor.collectAsState()
     val themeColor by settingsViewModel.currentThemeColor.collectAsState()
     val isHazeEnabled by settingsViewModel.isHazeEnabled.collectAsState()
+    val weatherEffect by settingsViewModel.weatherEffect.collectAsState()
+    val weatherIntensity by settingsViewModel.weatherIntensity.collectAsState()
     
     val isCustomColor by settingsViewModel.isCustomColor.collectAsState()
     val customPrimary by settingsViewModel.customPrimaryColor.collectAsState()
@@ -202,7 +205,7 @@ fun SoCScreen(
                 .fillMaxSize()
                 .background(mainBackgroundColor)
         ) {
-            
+            WeatherEffectOverlay(effect = weatherEffect, intensity = weatherIntensity, modifier = Modifier.fillMaxSize())
             Column(modifier = Modifier.fillMaxSize()) {
                 // [FIX] Spacer dengan height AppBar yang dinamis
                 Spacer(modifier = Modifier.height(appBarHeightDp))
