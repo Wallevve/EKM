@@ -475,6 +475,7 @@ fun ElganiKernelManagerApp(showRootDialog: Boolean = false) {
             
             if (currentRoute !in setOf(
                     NavigationRoute.Overall.route,
+                    NavigationRoute.Dashboard.route,
                     NavigationRoute.SoC.route,
                     NavigationRoute.ProcessManager.route,
                     NavigationRoute.About.route
