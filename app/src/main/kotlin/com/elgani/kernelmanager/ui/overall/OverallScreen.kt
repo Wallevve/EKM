@@ -367,11 +367,6 @@ fun OverallScreen(
                     SectionTitle(stringResource(R.string.overall_memory), customOnSurface)
                     MemoryWidget(state, baseWidgetModifier, baseWidgetColor, customOnSurface, customOnSurfaceVariant)
 
-                    SectionTitle(stringResource(R.string.overall_vm_params), customOnSurface)
-                    VMParametersWidget(state, baseWidgetModifier, baseWidgetColor, customOnSurface, customOnSurfaceVariant)
-
-                    SectionTitle(stringResource(R.string.overall_display), customOnSurface)
-                    DisplayInfoWidget(state, baseWidgetModifier, baseWidgetColor, customOnSurface, customOnSurfaceVariant)
                 }
             }
 
