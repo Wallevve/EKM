@@ -473,11 +473,18 @@ fun ElganiKernelManagerApp(showRootDialog: Boolean = false) {
                 Box(modifier = Modifier.fillMaxSize().background(mainAppBackgroundColor))
             }
             
-            WeatherEffectOverlay(
-                effect = weatherEffect,
-                intensity = weatherIntensity,
-                modifier = Modifier.fillMaxSize()
-            )
+            if (currentRoute !in setOf(
+                    NavigationRoute.Overall.route,
+                    NavigationRoute.SoC.route,
+                    NavigationRoute.ProcessManager.route,
+                    NavigationRoute.About.route
+                )) {
+                WeatherEffectOverlay(
+                    effect = weatherEffect,
+                    intensity = weatherIntensity,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
 
         Scaffold(
