@@ -53,6 +53,7 @@ import androidx.navigation.NavController
 import com.elgani.kernelmanager.R
 import com.elgani.kernelmanager.ui.settings.BgType
 import com.elgani.kernelmanager.ui.settings.SettingsViewModel
+import com.elgani.kernelmanager.ui.components.WeatherEffectOverlay
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -123,6 +124,8 @@ fun HomeScreen(
     val bgType by settingsViewModel.bgType.collectAsStateWithLifecycle()
     val isCardBlur by settingsViewModel.isHazeEnabled.collectAsStateWithLifecycle()
     val cardDarkness by settingsViewModel.cardDarkness.collectAsStateWithLifecycle()
+    val weatherEffect by settingsViewModel.weatherEffect.collectAsStateWithLifecycle()
+    val weatherIntensity by settingsViewModel.weatherIntensity.collectAsStateWithLifecycle()
     
     val isDynamic by settingsViewModel.isDynamicColor.collectAsStateWithLifecycle()
     val themeColorName by settingsViewModel.currentThemeColor.collectAsStateWithLifecycle()
@@ -213,6 +216,11 @@ fun HomeScreen(
                 .fillMaxSize()
                 .background(mainBackgroundColor)
         ) {
+            WeatherEffectOverlay(
+                effect = weatherEffect,
+                intensity = weatherIntensity,
+                modifier = Modifier.fillMaxSize()
+            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
