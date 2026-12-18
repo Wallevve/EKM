@@ -81,6 +81,7 @@ import com.elgani.kernelmanager.R
 import com.elgani.kernelmanager.ui.components.DialogTextButton
 import com.elgani.kernelmanager.ui.components.DialogUnstyled
 import com.elgani.kernelmanager.ui.components.battery.BatteryWeatherCard
+import com.elgani.kernelmanager.ui.components.WeatherEffectOverlay
 import com.elgani.kernelmanager.ui.settings.BgType 
 import com.elgani.kernelmanager.ui.settings.SettingsViewModel 
 import com.elgani.kernelmanager.utils.Utils
@@ -206,6 +207,8 @@ fun OverallScreen(
     val bgType by settingsViewModel.bgType.collectAsStateWithLifecycle()
     val isCardBlur by settingsViewModel.isHazeEnabled.collectAsStateWithLifecycle()
     val cardDarkness by settingsViewModel.cardDarkness.collectAsStateWithLifecycle()
+    val weatherEffect by settingsViewModel.weatherEffect.collectAsStateWithLifecycle()
+    val weatherIntensity by settingsViewModel.weatherIntensity.collectAsStateWithLifecycle()
     
     val isDynamic by settingsViewModel.isDynamicColor.collectAsStateWithLifecycle()
     val themeColorName by settingsViewModel.currentThemeColor.collectAsStateWithLifecycle()
@@ -319,6 +322,7 @@ fun OverallScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { _ -> 
         Box(modifier = Modifier.fillMaxSize().background(mainBackgroundColor)) {
+            WeatherEffectOverlay(effect = weatherEffect, intensity = weatherIntensity, modifier = Modifier.fillMaxSize())
             Column(modifier = Modifier.fillMaxSize().hazeSource(state = hazeState, zIndex = 1f).verticalScroll(scrollState)) {
                 Spacer(modifier = Modifier.height(headerHeightDp + WindowInsets.statusBars.asPaddingValues().calculateTopPadding()))
                 
