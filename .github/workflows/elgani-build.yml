@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "rebrand/elgani-full-branding"
+      - "feature/about-cleanup-120hz"
       - "main"
     tags:
       - "v*"

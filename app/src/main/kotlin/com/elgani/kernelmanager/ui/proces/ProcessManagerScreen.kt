@@ -80,6 +80,7 @@ import androidx.navigation.NavController
 import com.elgani.kernelmanager.R
 import com.elgani.kernelmanager.ui.settings.BgType
 import com.elgani.kernelmanager.ui.settings.SettingsViewModel
+import com.elgani.kernelmanager.ui.components.WeatherEffectOverlay
 import com.elgani.kernelmanager.ui.theme.ThemeMode
 import com.elgani.kernelmanager.utils.ProcessData
 import com.elgani.kernelmanager.utils.ProcessUtils
@@ -191,6 +192,8 @@ fun ProcessManagerScreen(
     val isGlassActive = isHazeEnabled && isCustomBg
     
     val cardDarkness by settingsViewModel.cardDarkness.collectAsState()
+    val weatherEffect by settingsViewModel.weatherEffect.collectAsState()
+    val weatherIntensity by settingsViewModel.weatherIntensity.collectAsState()
     val isDynamic by settingsViewModel.isDynamicColor.collectAsState()
     val themeColorName by settingsViewModel.currentThemeColor.collectAsState()
     val isCustomColor by settingsViewModel.isCustomColor.collectAsState()
@@ -281,7 +284,7 @@ fun ProcessManagerScreen(
                 .fillMaxSize()
                 .background(if (isCustomBg) Color.Transparent else tintedBackground)
         ) {
-            
+            WeatherEffectOverlay(effect = weatherEffect, intensity = weatherIntensity, modifier = Modifier.fillMaxSize())
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -308,32 +311,23 @@ fun ProcessManagerScreen(
                 }
 
                 item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(modifier = Modifier.weight(1.4f)) {
-                            ResourceUsageChart(
-                                processList = viewModel.processList,
-                                sortType = viewModel.sortType,
-                                cardBg = actualCardContainerColor,
-                                isGlassActive = isGlassActive,
-                                glassModifier = baseGlassModifier
-                            )
-                        }
-                        
-                        Box(modifier = Modifier.weight(1f)) {
-                            ProcessDistributionChart(
-                                userCount = viewModel.userProcessCount,
-                                systemCount = viewModel.systemProcessCount,
-                                cardBg = actualCardContainerColor,
-                                isGlassActive = isGlassActive,
-                                glassModifier = baseGlassModifier
-                            )
-                        }
-                    }
+                    ResourceUsageChart(
+                        processList = viewModel.processList,
+                        sortType = viewModel.sortType,
+                        cardBg = actualCardContainerColor,
+                        isGlassActive = isGlassActive,
+                        glassModifier = baseGlassModifier
+                    )
+                }
+
+                item {
+                    ProcessDistributionChart(
+                        userCount = viewModel.userProcessCount,
+                        systemCount = viewModel.systemProcessCount,
+                        cardBg = actualCardContainerColor,
+                        isGlassActive = isGlassActive,
+                        glassModifier = baseGlassModifier
+                    )
                 }
 
                 item {
